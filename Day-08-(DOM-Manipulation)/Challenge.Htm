@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>🔥 Mini To-Do Add System</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 min-h-screen flex items-center justify-center">
+  <div class="bg-white shadow-2xl rounded-xl p-8 w-full max-w-md">
+    <h1 class="text-2xl font-extrabold text-center text-gray-800 mb-6">
+      🔥 Mini To-Do Add System
+    </h1>
+
+    <!-- Input + Button -->
+    <div class="flex mb-6">
+      <input type="text" id="todoInput" placeholder="Enter a task..."
+        class="flex-1 border border-gray-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+      <button id="addBtn" class="bg-indigo-600 text-white px-5 py-2 rounded-r-lg hover:bg-indigo-700 transition">
+        Add
+      </button>
+    </div>
+
+    <!-- To-Do List -->
+    <ul id="todoList" class="space-y-3">
+      <!-- Example items for styling -->
+    </ul>
+  </div>
+</body>
+<script>
+  const todoInput = document.getElementById("todoInput");
+  const addBtn = document.getElementById("addBtn");
+  const todoList = document.getElementById("todoList");
+
+  const addTodo = () => {
+    const DoText = todoInput.value.trim();
+    if (DoText === "") {
+      alert("Please enter something");
+    } else {
+      const li = document.createElement("li");
+      li.textContent = DoText;
+      li.className = "bg-gray-100 px-4 py-2 rounded-lg shadow-sm";
+      todoList.appendChild(li);
+      todoInput.value = "";
+    }
+  }
+
+  addBtn.addEventListener("click", addTodo);
+  todoInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      addTodo();
+    }
+  });
+</script>
+
+</html>
